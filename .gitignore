@@ -13,6 +13,16 @@
 # Recommended: add any editor/OS/tool-specific ignore rules from the Global/ templates as needed.
 # See: https://github.com/github/gitignore/tree/main/Global
 #
+
+AGENTS.md
+commit-message.txt
+
+# AI agent session data
+.omo/
+.opencode
+.claude
+
+
 .utmp/
 /[Ll]ibrary/
 /[Tt]emp/
