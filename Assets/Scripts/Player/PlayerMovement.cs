@@ -13,12 +13,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private InputActionReference sprintAction;
 
     [Header("Movement")]
-    [SerializeField] private float walkSpeed = 6f;
-    [SerializeField] private float sprintSpeed = 9f;
-    [SerializeField] private float jumpHeight = 1.5f;
+    [SerializeField] private float walkSpeed = 7f;
+    [SerializeField] private float sprintSpeed = 10f;
+    [SerializeField] private float jumpHeight = 1.8f;
 
     [Header("Ground & Gravity")]
-    [SerializeField] private float gravity = 20f;
+    [SerializeField] private float gravity = 21f;
     [SerializeField] private float groundStickForce = 5f;
     [SerializeField] private float groundCheckDistance = 0.2f;
     [SerializeField] private float groundCheckRadiusScale = 0.95f;

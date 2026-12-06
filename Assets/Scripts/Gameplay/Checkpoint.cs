@@ -4,7 +4,7 @@ using UnityEngine;
 public class Checkpoint : MonoBehaviour
 {
     [SerializeField] private Transform respawnPoint; // titik respawn opsional, biasanya child Transform
-    [SerializeField] private float respawnHeightOffset = 1f; // jarak bebas di atas titik respawn
+    [SerializeField] private float respawnHeightOffset = 6f; // jarak bebas di atas titik respawn
     [SerializeField] private Renderer indicatorRenderer; // indikator visual opsional
 
     private bool _activated;
