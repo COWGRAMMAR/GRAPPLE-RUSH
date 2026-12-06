@@ -13,4 +13,10 @@ public class GrappleController : MonoBehaviour
     {
         
     }
+
+    /// <summary>Hook reset yang dipanggil GameManager setelah restart; masih no-op karena state grapple/rope belum diimplementasikan.</summary>
+    public void ResetState()
+    {
+        // no-op: belum ada state grapple yang perlu direset sampai fitur grapple diimplementasikan.
+    }
 }
