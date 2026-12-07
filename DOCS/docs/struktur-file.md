@@ -29,7 +29,7 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `Assets/Prefabs/Environment/Checkpoints/StartPoint.prefab`
 - `Assets/Prefabs/Environment/GrapplePoints/` (folder kosong)
 - `Assets/Prefabs/Environment/KillZones/KillZone.prefab`
-- `Assets/Prefabs/Environment/MovingPlatforms/` (folder kosong)
+- `Assets/Prefabs/Environment/MovingPlatforms/MovingPlatform.prefab`
 - `Assets/Prefabs/Environment/Platforms/FinishPlatform.prefab`
 - `Assets/Prefabs/Environment/Platforms/Platform1.prefab`
 - `Assets/Prefabs/Environment/Platforms/Platform2.prefab`
