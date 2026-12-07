@@ -11,6 +11,7 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `Assets/Scripts/Gameplay/GameManager.cs`
 - `Assets/Scripts/Gameplay/KillZone.cs`
 - `Assets/Scripts/Gameplay/MovingPlatform.cs`
+- `Assets/Scripts/Gameplay/MovingPlatformSync.cs`
 - `Assets/Scripts/Gameplay/StartLine.cs`
 - `Assets/Scripts/Gameplay/TimerManager.cs`
 

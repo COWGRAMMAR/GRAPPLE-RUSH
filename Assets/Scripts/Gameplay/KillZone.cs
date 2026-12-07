@@ -15,7 +15,7 @@ public class KillZone : MonoBehaviour
 
         CheckpointManager manager = CheckpointManager.Instance != null
             ? CheckpointManager.Instance
-            : FindFirstObjectByType<CheckpointManager>();
+            : FindAnyObjectByType<CheckpointManager>();
         if (manager == null) return;
 
         _nextRespawnTime = Time.time + respawnCooldown;

@@ -41,7 +41,7 @@ public class CheckpointManager : MonoBehaviour
     {
         if (player != null) return player;
 
-        PlayerMovement movement = FindFirstObjectByType<PlayerMovement>();
+        PlayerMovement movement = FindAnyObjectByType<PlayerMovement>();
         player = movement != null ? movement.transform : null;
         return player;
     }
@@ -57,7 +57,7 @@ public class CheckpointManager : MonoBehaviour
     {
         _respawnPosition = _initialRespawnPosition;
 
-        foreach (Checkpoint checkpoint in FindObjectsByType<Checkpoint>(FindObjectsSortMode.None))
+        foreach (Checkpoint checkpoint in FindObjectsByType<Checkpoint>())
         {
             checkpoint.ResetActivation();
         }
