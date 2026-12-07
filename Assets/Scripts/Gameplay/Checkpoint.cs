@@ -16,7 +16,7 @@ public class Checkpoint : MonoBehaviour
 
         if (CheckpointManager.Instance != null) return;
 
-        CheckpointManager manager = FindFirstObjectByType<CheckpointManager>();
+        CheckpointManager manager = FindAnyObjectByType<CheckpointManager>();
         if (manager == null)
         {
             Debug.LogWarning("Checkpoint tidak menemukan CheckpointManager di scene.", this);
@@ -36,7 +36,7 @@ public class Checkpoint : MonoBehaviour
 
         CheckpointManager manager = CheckpointManager.Instance != null
             ? CheckpointManager.Instance
-            : FindFirstObjectByType<CheckpointManager>();
+            : FindAnyObjectByType<CheckpointManager>();
         if (manager == null) return;
 
         manager.SetCheckpoint(respawnPosition);

@@ -34,6 +34,11 @@ public class PlayerMovement : MonoBehaviour
     private RaycastHit _groundHit;
     /// <summary>Menyimpan kecepatan horizontal terakhir saat di tanah agar momentum bertahan saat airborne.</summary>
     private Vector3 _horizontalVelocity;
+    /// <summary>Menyimpan platform bergerak yang sedang diinjak agar pergeserannya ikut diterapkan ke pemain.</summary>
+    private MovingPlatform _platform;
+    /// <summary>Menyimpan platform yang menyentuh sisi pemain agar dorongannya diterapkan sebelum depenetrasi CharacterController.</summary>
+    private MovingPlatform _sidePlatform;
+    private Collider _sideCollider;
 
     /// <summary>
     /// Menyimpan referensi CharacterController saat komponen diinisialisasi.
@@ -129,6 +134,21 @@ public class PlayerMovement : MonoBehaviour
 
         // Jangan anggap menyentuh tanah saat masih bergerak naik (mis. sudut atas objek saat melompat).
         _isGrounded = isWalkableSlope && _verticalVelocity <= 0f;
+        _platform = _isGrounded && _groundHit.collider != null
+            ? _groundHit.collider.GetComponentInParent<MovingPlatform>()
+            : null;
+
+        if (_sidePlatform != null && _sideCollider != null)
+        {
+            Vector3 center = transform.position + _controller.center;
+            Bounds sideBounds = _sideCollider.bounds;
+            sideBounds.Expand(0.15f);
+            if (!sideBounds.Contains(center))
+            {
+                _sidePlatform = null;
+                _sideCollider = null;
+            }
+        }
 
         bool isSprinting = sprintAction != null && sprintAction.action != null && sprintAction.action.IsPressed();
 
@@ -146,13 +166,17 @@ public class PlayerMovement : MonoBehaviour
 
             if (_verticalVelocity < 0f)
             {
-                _verticalVelocity = -groundStickForce;
+                // Platform delta sudah menjaga kontak; ground stick bikin player turun-relatif lalu di-snap tiap frame (jitter vertikal).
+                _verticalVelocity = _platform != null ? 0f : -groundStickForce;
             }
 
             if (_jumpRequested)
             {
                 _verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * gravity);
                 _isGrounded = false;
+                _platform = null;
+                _sidePlatform = null;
+                _sideCollider = null;
             }
         }
         else
@@ -181,12 +205,38 @@ public class PlayerMovement : MonoBehaviour
         _jumpRequested = false;
 
         Vector3 velocity = moveDir * currentSpeed;
-        velocity.y = _verticalVelocity;
-        CollisionFlags collisionFlags = _controller.Move(velocity * Time.deltaTime);
+        if (_platform == null || !_isGrounded)
+        {
+            velocity.y = _verticalVelocity;
+        }
+        Vector3 displacement = velocity * Time.deltaTime;
+        if (_platform != null)
+        {
+            displacement += _platform.FrameDelta;
+        }
+        else if (_sidePlatform != null)
+        {
+            // Komponen Y sengaja dibuang: platform vertikal tidak boleh mengangkat player yang hanya menyentuh sisi.
+            Vector3 sideDelta = _sidePlatform.FrameDelta;
+            sideDelta.y = 0f;
+            displacement += sideDelta;
+        }
+        CollisionFlags collisionFlags = _controller.Move(displacement);
         if ((collisionFlags & CollisionFlags.Sides) != 0 && !_isGrounded && _verticalVelocity <= 0f)
         {
             // Hentikan momentum supaya controller tidak mengulang step dan terdorong mundur.
             _horizontalVelocity = Vector3.zero;
+        }
+    }
+
+    /// <summary>Menangkap kontak sisi dengan Moving Platform saat CharacterController bergerak.</summary>
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        MovingPlatform platform = hit.collider.GetComponentInParent<MovingPlatform>();
+        if (platform != null)
+        {
+            _sidePlatform = platform;
+            _sideCollider = hit.collider;
         }
     }
 
@@ -197,5 +247,8 @@ public class PlayerMovement : MonoBehaviour
         _horizontalVelocity = Vector3.zero;
         _jumpRequested = false;
         _isGrounded = false;
+        _platform = null;
+        _sidePlatform = null;
+        _sideCollider = null;
     }
 }

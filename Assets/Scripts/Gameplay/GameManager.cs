@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
 
         if (player == null)
         {
-            PlayerMovement found = FindFirstObjectByType<PlayerMovement>();
+            PlayerMovement found = FindAnyObjectByType<PlayerMovement>();
             if (found != null) player = found.transform;
         }
 
@@ -55,8 +55,8 @@ public class GameManager : MonoBehaviour
             _grapple = player.GetComponent<GrappleController>();
         }
 
-        if (timerManager == null) timerManager = FindFirstObjectByType<TimerManager>();
-        if (checkpointManager == null) checkpointManager = FindFirstObjectByType<CheckpointManager>();
+        if (timerManager == null) timerManager = FindAnyObjectByType<TimerManager>();
+        if (checkpointManager == null) checkpointManager = FindAnyObjectByType<CheckpointManager>();
     }
 
     /// <summary>Menyiapkan kondisi awal permainan: pemain aktif, timer nol, menunggu start.</summary>

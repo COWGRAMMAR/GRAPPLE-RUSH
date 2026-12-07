@@ -10,7 +10,7 @@ public class StartLine : MonoBehaviour
     /// <summary>Menyiapkan referensi GameManager dari inspector, singleton, atau pencarian scene.</summary>
     private void Start()
     {
-        _gameManager = gameManager != null ? gameManager : GameManager.Instance != null ? GameManager.Instance : FindFirstObjectByType<GameManager>();
+        _gameManager = gameManager != null ? gameManager : GameManager.Instance != null ? GameManager.Instance : FindAnyObjectByType<GameManager>();
         if (_gameManager == null)
         {
             Debug.LogWarning("StartLine tidak menemukan GameManager di scene.", this);
