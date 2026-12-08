@@ -21,13 +21,15 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `Assets/Scripts/Player/PlayerMovement.cs`
 
 ### UI
+- `Assets/Scripts/UI/CrosshairUI.cs`
 - `Assets/Scripts/UI/MainMenuController.cs`
 - `Assets/Scripts/UI/UIManager.cs`
 
 ### Prefabs
 - `Assets/Prefabs/Environment/Checkpoints/CheckPoint.prefab`
 - `Assets/Prefabs/Environment/Checkpoints/StartPoint.prefab`
-- `Assets/Prefabs/Environment/GrapplePoints/` (folder kosong)
+- `Assets/Prefabs/Environment/GrapplePoints/GrapplePlatform.prefab`
+- `Assets/Prefabs/Environment/GrapplePoints/GrapplePlatformMove.prefab`
 - `Assets/Prefabs/Environment/KillZones/KillZone.prefab`
 - `Assets/Prefabs/Environment/MovingPlatforms/MovingPlatform.prefab`
 - `Assets/Prefabs/Environment/Platforms/FinishPlatform.prefab`
@@ -52,6 +54,7 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `Assets/Art/Materials/hitam.mat`
 - `Assets/Art/Materials/kuning.mat`
 - `Assets/Art/Materials/merah.mat`
+- `Assets/Art/Materials/New Material.mat`
 - `Assets/Art/Materials/pink.mat`
 - `Assets/Art/Materials/ungu.mat`
 
@@ -66,6 +69,8 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `.vscode/settings.json`
 - `commit-message.txt`
 - `playtest.md`
+- `DOCS/docs/1#-susunan-prefab.md`
+- `DOCS/docs/2#-setup-scene-gameplay.md`
 - `DOCS/docs/struktur-file.md`
 - `DOCS/issue/1#-contoh.md`
 - `DOCS/plans/1#-contoh.md`

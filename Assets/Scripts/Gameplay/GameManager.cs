@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
 {
     [Header("Konfigurasi Finish")]
     [SerializeField] private PostFinishAction postFinishAction = PostFinishAction.AutoRestart;
-    [SerializeField] private float restartDelay = 3f;
+    [SerializeField] private float restartDelay = 1f;
 
     [Header("Referensi")]
     [SerializeField] private Transform player;
