@@ -89,6 +89,9 @@ public class CheckpointManager : MonoBehaviour
         PlayerMovement movement = target.GetComponent<PlayerMovement>();
         if (movement != null) movement.ResetState();
 
+        GrappleController grapple = target.GetComponent<GrappleController>();
+        if (grapple != null) grapple.ResetState();
+
         if (controller != null) controller.enabled = true;
     }
 }

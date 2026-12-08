@@ -12,13 +12,16 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private InputActionReference jumpAction;
     [SerializeField] private InputActionReference sprintAction;
 
+    [Header("Grapple")]
+    [SerializeField] private GrappleController grappleController;
+
     [Header("Movement")]
-    [SerializeField] private float walkSpeed = 7f;
-    [SerializeField] private float sprintSpeed = 10f;
-    [SerializeField] private float jumpHeight = 1.8f;
+    [SerializeField] private float walkSpeed = 9f;
+    [SerializeField] private float sprintSpeed = 12f;
+    [SerializeField] private float jumpHeight = 2f;
 
     [Header("Ground & Gravity")]
-    [SerializeField] private float gravity = 21f;
+    [SerializeField] private float gravity = 32f;
     [SerializeField] private float groundStickForce = 5f;
     [SerializeField] private float groundCheckDistance = 0.2f;
     [SerializeField] private float groundCheckRadiusScale = 0.95f;
@@ -39,13 +42,22 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>Menyimpan platform yang menyentuh sisi pemain agar dorongannya diterapkan sebelum depenetrasi CharacterController.</summary>
     private MovingPlatform _sidePlatform;
     private Collider _sideCollider;
+    /// <summary>Menyimpan status tarik frame sebelumnya untuk mendeteksi transisi pelepasan grapple.</summary>
+    private bool _wasGrapplePulling;
+    /// <summary>Menyimpan kecepatan tarik terakhir agar momentum dapat diteruskan saat grapple lepas.</summary>
+    private Vector3 _lastGrapplePullVelocity;
 
     /// <summary>
-    /// Menyimpan referensi CharacterController saat komponen diinisialisasi.
+    /// Menyimpan referensi CharacterController dan GrappleController saat komponen diinisialisasi.
     /// </summary>
     private void Awake()
     {
         _controller = GetComponent<CharacterController>();
+
+        if (grappleController == null)
+        {
+            grappleController = GetComponent<GrappleController>();
+        }
     }
 
     /// <summary>
@@ -103,7 +115,7 @@ public class PlayerMovement : MonoBehaviour
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
-        if (jumpAction != null && jumpAction.action != null && jumpAction.action.WasPressedThisFrame())
+        if (jumpAction != null && jumpAction.action != null && jumpAction.action.IsPressed())
         {
             _jumpRequested = true;
         }
@@ -151,6 +163,27 @@ public class PlayerMovement : MonoBehaviour
         }
 
         bool isSprinting = sprintAction != null && sprintAction.action != null && sprintAction.action.IsPressed();
+        bool grapplePulling = grappleController != null && grappleController.IsPulling;
+        bool grappleConnected = grappleController != null && grappleController.IsConnected;
+        Vector3 grapplePull = grapplePulling ? grappleController.PullVelocity : Vector3.zero;
+
+        if (grapplePulling)
+        {
+            _lastGrapplePullVelocity = grapplePull;
+        }
+        else if (_wasGrapplePulling)
+        {
+            // Tarikan selesai/cancel: pindahkan momentum pull ke velocity PlayerMovement.
+            if (!_isGrounded)
+            {
+                _horizontalVelocity += new Vector3(_lastGrapplePullVelocity.x, 0f, _lastGrapplePullVelocity.z);
+                _verticalVelocity = _lastGrapplePullVelocity.y;
+            }
+
+            _lastGrapplePullVelocity = Vector3.zero;
+        }
+
+        _wasGrapplePulling = grapplePulling;
 
         Vector3 moveDir;
         float currentSpeed;
@@ -170,6 +203,11 @@ public class PlayerMovement : MonoBehaviour
                 _verticalVelocity = _platform != null ? 0f : -groundStickForce;
             }
 
+            if (grapplePulling && grapplePull.y > 0.01f && _verticalVelocity < 0f)
+            {
+                _verticalVelocity = 0f;
+            }
+
             if (_jumpRequested)
             {
                 _verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * gravity);
@@ -181,10 +219,28 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            // Airborne: input diabaikan, momentum horizontal dipertahankan.
-            moveDir = _horizontalVelocity;
-            currentSpeed = 1f;
-            _verticalVelocity -= gravity * Time.deltaTime;
+            if (grapplePulling)
+            {
+                _verticalVelocity = 0f;
+            }
+            else
+            {
+                _verticalVelocity -= gravity * Time.deltaTime;
+            }
+
+            if (grapplePulling || grappleConnected)
+            {
+                // Airborne saat koneksi grapple: WASD tetap aktif walau tarikan sudah selesai.
+                moveDir = horizontal;
+                currentSpeed = isSprinting ? sprintSpeed : walkSpeed;
+                _horizontalVelocity = moveDir * currentSpeed;
+            }
+            else
+            {
+                // Airborne normal: input diabaikan, momentum horizontal dipertahankan.
+                moveDir = _horizontalVelocity;
+                currentSpeed = 1f;
+            }
         }
 
         // Slide lereng hanya berlaku saat turun/berdiri, bukan saat menabrak sudut objek di udara.
@@ -221,11 +277,29 @@ public class PlayerMovement : MonoBehaviour
             sideDelta.y = 0f;
             displacement += sideDelta;
         }
-        CollisionFlags collisionFlags = _controller.Move(displacement);
-        if ((collisionFlags & CollisionFlags.Sides) != 0 && !_isGrounded && _verticalVelocity <= 0f)
+
+        if (grapplePulling)
         {
-            // Hentikan momentum supaya controller tidak mengulang step dan terdorong mundur.
+            displacement += grapplePull * Time.deltaTime;
+        }
+
+        CollisionFlags collisionFlags = _controller.Move(displacement);
+        if ((collisionFlags & CollisionFlags.Sides) != 0 && !_isGrounded)
+        {
+            // Hentikan momentum horizontal saat menabrak sisi di udara.
             _horizontalVelocity = Vector3.zero;
+        }
+
+        if ((collisionFlags & CollisionFlags.Above) != 0 && _verticalVelocity > 0f)
+        {
+            // Hentikan momentum naik saat menabrak langit-langit.
+            _verticalVelocity = 0f;
+        }
+
+        if ((collisionFlags & CollisionFlags.Below) != 0 && _verticalVelocity < 0f)
+        {
+            // Hentikan momentum turun saat menabrak permukaan bawah.
+            _verticalVelocity = 0f;
         }
     }
 
@@ -240,7 +314,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    /// <summary>Mengosongkan momentum dan state lompat saat pemain direspawn.</summary>
+    /// <summary>Mengosongkan momentum, state lompat, dan state grapple saat pemain direspawn.</summary>
     public void ResetState()
     {
         _verticalVelocity = 0f;
@@ -250,5 +324,12 @@ public class PlayerMovement : MonoBehaviour
         _platform = null;
         _sidePlatform = null;
         _sideCollider = null;
+        _wasGrapplePulling = false;
+        _lastGrapplePullVelocity = Vector3.zero;
+
+        if (grappleController != null)
+        {
+            grappleController.ResetState();
+        }
     }
 }
