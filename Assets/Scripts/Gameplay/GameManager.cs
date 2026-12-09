@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>Daftar kemungkinan state permainan.</summary>
 public enum GameState { WaitingForStart, Playing, Finished }
@@ -19,6 +20,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private TimerManager timerManager;
     [SerializeField] private CheckpointManager checkpointManager;
+    [SerializeField] private UIManager uiManager;
+
+    [Header("Scene")]
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
 
     /// <summary>Instance tunggal GameManager yang dipakai seluruh sistem permainan.</summary>
     public static GameManager Instance { get; private set; }
@@ -57,11 +62,14 @@ public class GameManager : MonoBehaviour
 
         if (timerManager == null) timerManager = FindAnyObjectByType<TimerManager>();
         if (checkpointManager == null) checkpointManager = FindAnyObjectByType<CheckpointManager>();
+        if (uiManager == null) uiManager = FindAnyObjectByType<UIManager>();
     }
 
     /// <summary>Menyiapkan kondisi awal permainan: pemain aktif, timer nol, menunggu start.</summary>
     private void Start()
     {
+        Time.timeScale = 1f;
+        SetGameplayCursor(true);
         SetPlayerControl(true);
         timerManager?.ResetTimer();
         State = GameState.WaitingForStart;
@@ -85,11 +93,18 @@ public class GameManager : MonoBehaviour
         timerManager?.StopTimer();
         if (timerManager != null) Debug.Log($"[GameManager] Waktu akhir: {timerManager.ElapsedTime:F2} s");
         SetPlayerControl(false);
+        SetGameplayCursor(false);
 
         switch (postFinishAction)
         {
             case PostFinishAction.AutoRestart:
                 if (!_restarting) StartCoroutine(RestartRoutine());
+                break;
+            case PostFinishAction.ShowFinishScreen:
+                if (uiManager != null) uiManager.ShowWin();
+                break;
+            case PostFinishAction.ReturnToMainMenu:
+                LoadMainMenu();
                 break;
             default:
                 Debug.LogWarning($"[GameManager] PostFinishAction '{postFinishAction}' belum diimplementasikan.");
@@ -131,6 +146,7 @@ public class GameManager : MonoBehaviour
 
         checkpointManager?.ResetToInitial();
         timerManager?.ResetTimer();
+        SetGameplayCursor(true);
         SetPlayerControl(true);
         State = GameState.WaitingForStart;
     }
@@ -141,5 +157,26 @@ public class GameManager : MonoBehaviour
         if (_playerMovement != null) _playerMovement.enabled = active;
         if (_playerLook != null) _playerLook.enabled = active;
         if (_grapple != null) _grapple.enabled = active;
+    }
+
+    /// <summary>Mengatur mode kursor untuk gameplay atau menu.</summary>
+    private void SetGameplayCursor(bool gameplay)
+    {
+        Cursor.lockState = gameplay ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !gameplay;
+    }
+
+    /// <summary>Memuat ulang scene level yang sedang aktif.</summary>
+    public void RestartLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    /// <summary>Memuat scene main menu.</summary>
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }

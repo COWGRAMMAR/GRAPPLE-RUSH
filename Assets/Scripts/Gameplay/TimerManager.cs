@@ -32,6 +32,13 @@ public class TimerManager : MonoBehaviour
         IsRunning = false;
     }
 
+    public string GetFormattedElapsedTime()
+    {
+        int minutes = Mathf.FloorToInt(ElapsedTime / 60f);
+        float seconds = ElapsedTime % 60f;
+        return $"{minutes:00}:{seconds:00.00}";
+    }
+
     /// <summary>Menampilkan waktu berjalan di pojok kiri atas sebagai alat uji sementara.</summary>
     private void OnGUI()
     {

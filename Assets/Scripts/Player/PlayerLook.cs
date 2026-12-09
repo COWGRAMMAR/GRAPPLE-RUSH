@@ -80,7 +80,7 @@ public class PlayerLook : MonoBehaviour
     /// </summary>
     private void Start()
     {
-        if (lockCursorOnStart)
+        if (lockCursorOnStart && CanLockCursor())
         {
             LockCursor();
         }
@@ -126,7 +126,7 @@ public class PlayerLook : MonoBehaviour
             UnlockCursor();
         }
 
-        if (!_cursorLocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (!_cursorLocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && CanLockCursor())
         {
             LockCursor();
         }
@@ -137,6 +137,12 @@ public class PlayerLook : MonoBehaviour
     /// </summary>
     private void LockCursor()
     {
+        if (!CanLockCursor())
+        {
+            UnlockCursor();
+            return;
+        }
+
         _cursorLocked = true;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -160,7 +166,8 @@ public class PlayerLook : MonoBehaviour
     {
         if (hasFocus)
         {
-            LockCursor();
+            if (CanLockCursor()) LockCursor();
+            else UnlockCursor();
             return;
         }
 
@@ -177,5 +184,15 @@ public class PlayerLook : MonoBehaviour
         {
             UnlockCursor();
         }
+    }
+
+    /// <summary>
+    /// Mengecek apakah kursor boleh dikunci untuk mode gameplay.
+    /// </summary>
+    private bool CanLockCursor()
+    {
+        return GameManager.Instance == null ||
+               GameManager.Instance.State == GameState.WaitingForStart ||
+               GameManager.Instance.State == GameState.Playing;
     }
 }
