@@ -23,6 +23,7 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 ### UI
 - `Assets/Scripts/UI/CrosshairUI.cs`
 - `Assets/Scripts/UI/MainMenuController.cs`
+- `Assets/Scripts/UI/SlowSpin.cs`
 - `Assets/Scripts/UI/UIManager.cs`
 
 ### Prefabs
@@ -49,6 +50,8 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `Assets/Scenes/Testing/gameplayl lifecycle.unity`
 
 ### Material
+- `Assets/Art/Materials/bland.mat`
+- `Assets/Art/Materials/biru muda.mat`
 - `Assets/Art/Materials/biru.mat`
 - `Assets/Art/Materials/hijau.mat`
 - `Assets/Art/Materials/hitam.mat`
@@ -72,5 +75,5 @@ Dokumen ini hanya mencantumkan file script proyek dan file penting non-generated
 - `DOCS/docs/1#-susunan-prefab.md`
 - `DOCS/docs/2#-setup-scene-gameplay.md`
 - `DOCS/docs/struktur-file.md`
-- `DOCS/issue/1#-contoh.md`
+- `DOCS/issue/3#-tombol-play-main-menu-tidak-bisa-diklik.md`
 - `DOCS/plans/1#-contoh.md`
