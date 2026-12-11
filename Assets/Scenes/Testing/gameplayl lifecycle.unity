@@ -1347,6 +1347,8 @@ MonoBehaviour:
   spawnPoint: {fileID: 6150139101733120895}
   timerManager: {fileID: 943242056}
   checkpointManager: {fileID: 1572705276}
+  uiManager: {fileID: 0}
+  mainMenuSceneName: MainMenu
 --- !u!1001 &1214477291
 PrefabInstance:
   m_ObjectHideFlags: 0

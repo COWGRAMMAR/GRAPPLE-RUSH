@@ -17,6 +17,23 @@ public class CrosshairUI : MonoBehaviour
         }
     }
 
+    /// <summary>Menampilkan crosshair hanya selama gameplay aktif, menyembunyikannya di MainMenu dan setelah permainan selesai.</summary>
+    private void Update()
+    {
+        if (targetImage == null)
+        {
+            return;
+        }
+
+        GameManager gm = GameManager.Instance;
+        bool visible = gm != null && gm.State != GameState.Finished;
+
+        if (targetImage.enabled != visible)
+        {
+            targetImage.enabled = visible;
+        }
+    }
+
     /// <summary>Mengubah warna crosshair sesuai apakah target grapple valid sedang dibidik.</summary>
     public void SetTargeted(bool targeted)
     {

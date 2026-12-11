@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 908070865812707836}
   - component: {fileID: 5083834595457943140}
   - component: {fileID: 5455985736553120941}
+  - component: {fileID: 7008797272490887323}
   m_Layer: 0
   m_Name: Stand2Eng (1)
   m_TagString: Untagged
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7008797272490887323
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1175353021135578850}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5324721037517751380, guid: 42d1b10dcf41db34882fef26e2a7006c, type: 3}
 --- !u!1 &3053416588250676473
 GameObject:
   m_ObjectHideFlags: 0
@@ -177,6 +200,7 @@ GameObject:
   - component: {fileID: 654972482890282986}
   - component: {fileID: 192531284819093088}
   - component: {fileID: 5301353001847891272}
+  - component: {fileID: 7376733180961236591}
   m_Layer: 0
   m_Name: Stand2Eng
   m_TagString: Untagged
@@ -256,6 +280,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7376733180961236591
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5035160575322773292}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5324721037517751380, guid: 42d1b10dcf41db34882fef26e2a7006c, type: 3}
 --- !u!1 &5287410988830788551
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,7 +404,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 74d0977306d3e194f835fd9b3615a789, type: 2}
+  - {fileID: 2100000, guid: 1d9fe7bd76c4eff4284ffc0cc5c6b76f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
